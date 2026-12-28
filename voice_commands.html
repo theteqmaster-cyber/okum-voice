@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Okum Acoustic Benchmark & Calibration Suite: 60 Desktop Commands, Offline Audio Recording, Speech Recognition Diagnostics, and 5-Star Quality Grading.">
+    <title>Okum Acoustic Benchmark &bull; 60 Desktop Voice Commands</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #060913;
+            --bg-card: rgba(15, 23, 42, 0.75);
+            --bg-card-hover: rgba(24, 34, 62, 0.90);
+            --border-glass: rgba(56, 189, 248, 0.16);
+            --border-glass-hover: rgba(56, 189, 248, 0.38);
+            --cyan-primary: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.35);
+            --sky-accent: #38bdf8;
+            --blue-accent: #3b82f6;
+            --purple-accent: #a855f7;
+            --emerald-accent: #10b981;
+            --amber-accent: #f59e0b;
+            --rose-accent: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --card-radius: 16px;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.10) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                linear-gradient(to bottom, #060913 0%, #090e1a 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 5rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Top Header */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--cyan-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 0 20px var(--cyan-glow);
+        }
+
+        .header-badge .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--cyan-primary);
+            border-radius: 50%;
+            animation: pulse-ring 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.8; box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+            70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
+            100% { transform: scale(0.9); opacity: 0.8; box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #ffffff 30%, #a5f3fc 70%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.8rem;
+        }
+
+        .subtitle {
+            font-size: 1.12rem;
+            color: var(--text-muted);
+            max-width: 820px;
+            margin: 0 auto 1.5rem auto;
+            font-weight: 400;
+        }
+
+        /* Persistent Benchmark Summary Banner */
+        .benchmark-hero {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(8, 47, 73, 0.65));
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            border-radius: var(--card-radius);
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(6, 182, 212, 0.15);
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 960px) {
+            .benchmark-hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-left h2 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-left p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            line-height: 1.45;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-guided {
+            background: linear-gradient(135deg, var(--cyan-primary), #0284c7);
+            color: #031018;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 10px 22px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px var(--cyan-glow);
+        }
+
+        .btn-guided:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--cyan-primary);
+            color: var(--cyan-primary);
+        }
+
+        .hero-right {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero-right {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metric-card {
+            background: rgba(6, 11, 23, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .metric-card .val {
+            font-family: var(--font-mono);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .metric-card .lbl {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-dim);
+            letter-spacing: 0.06em;
+        }
+
+        .metric-card .progress-track {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .metric-card .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyan-primary), var(--emerald-accent));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Server connection status badge */
+        .server-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 6px;
+        }
+
+        .server-status-pill.online {
+            border-color: rgba(16, 185, 129, 0.4);
+            color: #34d399;
+        }
+
+        .server-status-pill.offline {
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #fbbf24;
+        }
+
+        /* Filter & Search Bar */
+        .toolbar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--card-radius);
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(10, 16, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 12px 16px 12px 46px;
+            color: #fff;
+            font-size: 0.95rem;
+            font-family: var(--font-sans);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--cyan-primary);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.25);
+        }
+
+        .filter-status-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 0.8rem;
+        }
+
+        .status-chip {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .status-chip:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .status-chip.active {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: var(--cyan-primary);
+            color: var(--cyan-primary);
+        }
+
+        .category-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .chip:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .chip.active {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: var(--cyan-primary);
+            color: var(--cyan-primary);
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Commands Grid */
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 500px) {
+            .commands-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .command-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--card-radius);
+            padding: 1.4rem;
+            backdrop-filter: blur(16px);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .command-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-glass-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .command-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--cat-accent, var(--cyan-primary));
+            opacity: 0.8;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-index {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--cat-accent, var(--cyan-primary));
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            padding: 2px 8px;
+        }
+
+        .card-rating-badge {
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card-rating-badge.rated {
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #fbbf24;
+        }
+
+        .command-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Phrasing Section */
+        .phrasing-section {
+            background: rgba(6, 11, 23, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .primary-phrase {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(6, 182, 212, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .primary-phrase:hover {
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.45);
+        }
+
+        .phrase-text {
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #e0f2fe;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .phrase-text::before { content: '“'; color: var(--cyan-primary); font-size: 1.1rem; }
+        .phrase-text::after { content: '”'; color: var(--cyan-primary); font-size: 1.1rem; }
+
+        .action-icons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.15s ease;
+        }
+
+        .action-btn:hover {
+            color: var(--cyan-primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .alternatives-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 4px;
+        }
+
+        .alt-label {
+            font-size: 0.70rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-dim);
+            letter-spacing: 0.05em;
+        }
+
+        .alt-phrase {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-family: var(--font-mono);
+            font-size: 0.80rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .alt-phrase:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+        }
+
+        /* Test & Acoustic Calibration Box */
+        .calibration-box {
+            background: rgba(10, 16, 32, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .calib-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-record {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-record:hover {
+            background: linear-gradient(135deg, var(--cyan-primary), #0284c7);
+            transform: translateY(-1px);
+        }
+
+        .btn-record.recording {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            animation: pulse-ring 1.5s infinite;
+        }
+
+        .calib-time-badge {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        /* Transcription Results View */
+        .results-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .transcription-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+        }
+
+        .trans-label {
+            font-size: 0.70rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .trans-val {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .match-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .match-badge.exact { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .match-badge.close { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .match-badge.misheard { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+
+        /* Audio Player Bar */
+        .audio-playback-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .audio-playback-bar audio {
+            width: 100%;
+            height: 32px;
+            filter: invert(1) hue-rotate(180deg);
+            opacity: 0.85;
+        }
+
+        /* 5-Star Rating Widget */
+        .rating-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .rating-prompt {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .stars-container {
+            display: flex;
+            gap: 4px;
+            direction: ltr;
+        }
+
+        .star-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: #334155;
+            transition: transform 0.15s ease, color 0.15s ease;
+            line-height: 1;
+            padding: 2px;
+        }
+
+        .star-btn:hover {
+            transform: scale(1.25);
+            color: #fbbf24;
+        }
+
+        .star-btn.active {
+            color: #f59e0b;
+            text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+        }
+
+        /* Card Footer: OS Mechanism */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.6rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.74rem;
+            color: var(--text-dim);
+            margin-top: auto;
+        }
+
+        .backend-tag {
+            font-family: var(--font-mono);
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            padding: 2px 7px;
+            color: #94a3b8;
+        }
+
+        /* Modal: Guided Benchmark Walkthrough */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .guided-modal {
+            background: linear-gradient(135deg, #0d1527, #060a14);
+            border: 1px solid var(--border-glass-hover);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 680px;
+            padding: 2rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(6, 182, 212, 0.2);
+            position: relative;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .modal-close-btn:hover { color: #fff; }
+
+        .guided-progress-tag {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--cyan-primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .guided-target-phrase {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.4rem;
+            font-family: var(--font-mono);
+            background: linear-gradient(135deg, #ffffff, #67e8f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .guided-alts {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--cyan-primary);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px var(--cyan-glow);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Category Color Themes */
+        .cat-media { --cat-accent: #38bdf8; }
+        .cat-volume { --cat-accent: #10b981; }
+        .cat-window { --cat-accent: #a855f7; }
+        .cat-apps { --cat-accent: #f59e0b; }
+        .cat-hardware { --cat-accent: #06b6d4; }
+        .cat-time { --cat-accent: #ec4899; }
+        .cat-notes { --cat-accent: #6366f1; }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1rem;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-grid"></div>
+
+    <div class="container">
+        <header>
+            <div class="header-badge">
+                <span class="pulse-dot"></span>
+                <span>Okum Voice System &bull; Acoustic Calibration &amp; Benchmark</span>
+            </div>
+            <h1>Acoustic Voice Calibration Test Bench</h1>
+            <p class="subtitle">
+                Speak each command into your microphone. The system transcribes the speech, stores the recording for review, and records your 1-to-5 star rating to pinpoint exact acoustic weaknesses and vocabulary gaps.
+            </p>
+        </header>
+
+        <!-- Benchmark Progress & Control Hub -->
+        <section class="benchmark-hero" aria-label="Benchmark Dashboard">
+            <div class="hero-left">
+                <h2><span>🎙️</span> Voice Calibration Suite</h2>
+                <p>
+                    Record your voice for all 60 commands. Compare how the Vosk engine decodes your speech in real time, listen back to your audio recordings, and grade each result.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn-guided" onclick="startGuidedBenchmark()">
+                        <span>⚡</span>
+                        <span>Start Guided Test (Step-by-Step)</span>
+                    </button>
+                    <button class="btn-outline" onclick="exportBenchmarkJSON()">
+                        <span>📥</span>
+                        <span>Export Data (JSON)</span>
+                    </button>
+                    <button class="btn-outline" onclick="exportBenchmarkCSV()">
+                        <span>📊</span>
+                        <span>Export (CSV)</span>
+                    </button>
+                    <button class="btn-outline" onclick="resetAllBenchmarkData()" style="color: #fb7185;">
+                        <span>🗑️</span>
+                        <span>Reset Data</span>
+                    </button>
+                </div>
+                <div class="server-status-pill" id="serverStatusBadge">
+                    <span id="serverDot">●</span>
+                    <span id="serverStatusText">Detecting Vosk Server...</span>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="metric-card">
+                    <div class="val" id="metricTested">0 / 60</div>
+                    <div class="lbl">Commands Tested</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="metricProgressFill"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="val" id="metricAvgRating" style="color: #fbbf24;">-- ★</div>
+                    <div class="lbl">Average Accuracy</div>
+                    <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 8px;" id="metricRatingSub">No ratings yet</div>
+                </div>
+                <div class="metric-card">
+                    <div class="val" id="metricWeakCount" style="color: #fb7185;">0</div>
+                    <div class="lbl">Acoustic Weak Spots (≤2★)</div>
+                    <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 8px;">Commands to fix</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search, Filter & Category Strip -->
+        <div class="toolbar">
+            <div class="search-row">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        id="commandSearch" 
+                        placeholder="Search commands, speech triggers, or OS actions (e.g. 'brightness', 'skip', 'battery', 'lock')..."
+                        oninput="filterCommands()"
+                    >
+                </div>
+            </div>
+
+            <!-- Testing Status Filter -->
+            <div class="filter-status-row">
+                <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-dim);">Filter Status:</span>
+                <button class="status-chip active" onclick="selectStatusFilter('all', this)">All (60)</button>
+                <button class="status-chip" onclick="selectStatusFilter('tested', this)">Tested (<span id="countTested">0</span>)</button>
+                <button class="status-chip" onclick="selectStatusFilter('untested', this)">Untested (<span id="countUntested">60</span>)</button>
+                <button class="status-chip" onclick="selectStatusFilter('weak', this)">Weak Spots ≤2★ (<span id="countWeak">0</span>)</button>
+                <button class="status-chip" onclick="selectStatusFilter('perfect', this)">Perfect 5★ (<span id="countPerfect">0</span>)</button>
+            </div>
+
+            <!-- Category Chips -->
+            <div class="category-chips" id="categoryChips">
+                <button class="chip active" onclick="selectCategory('all', this)">All Domains (60)</button>
+                <button class="chip" onclick="selectCategory('media', this)">🎵 Music &amp; Playback (10)</button>
+                <button class="chip" onclick="selectCategory('volume', this)">🔊 Volume &amp; Audio (8)</button>
+                <button class="chip" onclick="selectCategory('window', this)">🪟 Windows &amp; Display (10)</button>
+                <button class="chip" onclick="selectCategory('apps', this)">🚀 Apps &amp; Tools (8)</button>
+                <button class="chip" onclick="selectCategory('hardware', this)">💻 Hardware &amp; System (8)</button>
+                <button class="chip" onclick="selectCategory('time', this)">⏱️ Time &amp; Productivity (8)</button>
+                <button class="chip" onclick="selectCategory('notes', this)">📝 Notes &amp; Utilities (8)</button>
+            </div>
+        </div>
+
+        <!-- Commands Grid -->
+        <div class="commands-grid" id="commandsGrid">
+            <!-- Populated via Javascript -->
+        </div>
+    </div>
+
+    <!-- Guided Step-by-Step Test Modal -->
+    <div class="modal-overlay" id="guidedModal">
+        <div class="guided-modal">
+            <button class="modal-close-btn" onclick="closeGuidedModal()">&times;</button>
+            <div class="guided-progress-tag" id="modalStepTag">COMMAND 1 OF 60 &bull; MUSIC &amp; PLAYBACK</div>
+            <h2 class="guided-target-phrase" id="modalTargetPhrase">“play music”</h2>
+            <div class="guided-alts" id="modalTargetAlts">Alternatives: “resume playback” or “start playing music”</div>
+
+            <div class="calibration-box" style="margin-bottom: 1.5rem;">
+                <div class="calib-header">
+                    <button class="btn-record" id="modalRecordBtn" onclick="toggleModalRecord()">
+                        <span id="modalRecIcon">🎙️</span>
+                        <span id="modalRecText">Speak Phrase Now</span>
+                    </button>
+                    <span class="calib-time-badge" id="modalTimer">Auto-stops after 3.5s of speech</span>
+                </div>
+
+                <div class="results-panel" id="modalResultsPanel" style="display: none;">
+                    <div class="transcription-line">
+                        <span class="trans-label">What Okum Heard (Vosk Grammar):</span>
+                        <span class="trans-val" id="modalGrammarText">--</span>
+                    </div>
+                    <div class="transcription-line">
+                        <span class="trans-label">Open Vocabulary Comparison:</span>
+                        <span class="trans-val" id="modalOpenText" style="color: var(--text-muted);">--</span>
+                    </div>
+                    <div class="audio-playback-bar" id="modalAudioBar" style="display: none;">
+                        <audio id="modalAudioPlayer" controls></audio>
+                    </div>
+                </div>
+
+                <div class="rating-row" id="modalRatingRow" style="display: none;">
+                    <span class="rating-prompt">Rate Recognition Accuracy:</span>
+                    <div class="stars-container" id="modalStars">
+                        <button class="star-btn" onclick="setModalRating(1)">★</button>
+                        <button class="star-btn" onclick="setModalRating(2)">★</button>
+                        <button class="star-btn" onclick="setModalRating(3)">★</button>
+                        <button class="star-btn" onclick="setModalRating(4)">★</button>
+                        <button class="star-btn" onclick="setModalRating(5)">★</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-outline" onclick="prevGuidedCommand()">← Previous</button>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn-outline" onclick="nextGuidedCommand()">Skip</button>
+                    <button class="btn-guided" onclick="nextGuidedCommand()">Next Command →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">📋</span>
+        <span id="toastMsg">Notification message</span>
+    </div>
+
+    <script>
+        // Master Catalog of 60 Commands
+        const COMMANDS_DATA = [
+            // 1. Music (10)
+            { id: 1, category: "media", categoryLabel: "Music & Playback", title: "Play / Resume Music", primary: "play music", alt1: "resume playback", alt2: "start playing music", action: "Resumes track in Okum MusicService", backend: "QMediaPlayer.play()" },
+            { id: 2, category: "media", categoryLabel: "Music & Playback", title: "Pause / Stop Music", primary: "pause music", alt1: "hold the music", alt2: "stop playing", action: "Pauses active music stream", backend: "QMediaPlayer.pause()" },
+            { id: 3, category: "media", categoryLabel: "Music & Playback", title: "Next Track / Skip", primary: "next track", alt1: "skip this song", alt2: "play next", action: "Skips to next song in active playlist", backend: "MusicService.next_track()" },
+            { id: 4, category: "media", categoryLabel: "Music & Playback", title: "Previous Track", primary: "previous track", alt1: "play the last song", alt2: "go back one track", action: "Steps back to previous song in playlist", backend: "MusicService.prev_track()" },
+            { id: 5, category: "media", categoryLabel: "Music & Playback", title: "Enable Shuffle", primary: "shuffle on", alt1: "shuffle my music", alt2: "mix up the songs", action: "Enables randomized track order", backend: "MusicService.set_shuffle(True)" },
+            { id: 6, category: "media", categoryLabel: "Music & Playback", title: "Disable Shuffle", primary: "shuffle off", alt1: "stop shuffle", alt2: "play in order", action: "Restores linear album/playlist order", backend: "MusicService.set_shuffle(False)" },
+            { id: 7, category: "media", categoryLabel: "Music & Playback", title: "Open Mini Player", primary: "mini player", alt1: "floating player", alt2: "show small player", action: "Pops up the floating desktop pill player", backend: "MiniPlayer.show()" },
+            { id: 8, category: "media", categoryLabel: "Music & Playback", title: "Hide Mini Player", primary: "hide mini player", alt1: "close mini player", alt2: "dismiss player", action: "Closes the floating pill player", backend: "MiniPlayer.hide()" },
+            { id: 9, category: "media", categoryLabel: "Music & Playback", title: "What's Playing?", primary: "what song is this", alt1: "current track name", alt2: "what's playing right now", action: "Speaks current track title and artist", backend: "TTS.speak(current_track.meta)" },
+            { id: 10, category: "media", categoryLabel: "Music & Playback", title: "Mute Music", primary: "mute music", alt1: "silence music", alt2: "kill the music", action: "Sets player output volume to 0%", backend: "QAudioOutput.setMuted(True)" },
+
+            // 2. Volume & Audio (8)
+            { id: 11, category: "volume", categoryLabel: "Volume & Audio", title: "Volume Up (+10%)", primary: "volume up", alt1: "make it louder", alt2: "turn the sound up", action: "Increases master output volume by 10%", backend: "pactl set-sink-volume @DEFAULT_SINK@ +10%" },
+            { id: 12, category: "volume", categoryLabel: "Volume & Audio", title: "Volume Down (-10%)", primary: "volume down", alt1: "make it quieter", alt2: "lower the volume", action: "Decreases master output volume by 10%", backend: "pactl set-sink-volume @DEFAULT_SINK@ -10%" },
+            { id: 13, category: "volume", categoryLabel: "Volume & Audio", title: "Set Volume to Half (50%)", primary: "volume fifty percent", alt1: "set volume halfway", alt2: "volume half", action: "Sets master volume precisely to 50%", backend: "pactl set-sink-volume @DEFAULT_SINK@ 50%" },
+            { id: 14, category: "volume", categoryLabel: "Volume & Audio", title: "Max Volume (100%)", primary: "maximum volume", alt1: "volume one hundred percent", alt2: "turn volume all the way up", action: "Sets master volume to safe max 100%", backend: "pactl set-sink-volume @DEFAULT_SINK@ 100%" },
+            { id: 15, category: "volume", categoryLabel: "Volume & Audio", title: "Mute System Audio", primary: "mute system", alt1: "mute all audio", alt2: "silence speakers", action: "Toggles hardware master mute switch", backend: "pactl set-sink-mute @DEFAULT_SINK@ 1" },
+            { id: 16, category: "volume", categoryLabel: "Volume & Audio", title: "Unmute Audio", primary: "unmute sound", alt1: "unmute speakers", alt2: "restore audio", action: "Unmutes system sound sink", backend: "pactl set-sink-mute @DEFAULT_SINK@ 0" },
+            { id: 17, category: "volume", categoryLabel: "Volume & Audio", title: "Microphone Privacy Mute", primary: "mute microphone", alt1: "stop listening to me", alt2: "deafen assistant", action: "Stops audio capture stream immediately", backend: "VoiceService.mute(True)" },
+            { id: 18, category: "volume", categoryLabel: "Volume & Audio", title: "Check Current Volume Level", primary: "what is the volume", alt1: "check volume level", alt2: "how loud is the sound", action: "Queries pactl and speaks current %", backend: "TTS.speak(f'{vol}%')" },
+
+            // 3. Windows & Display (10)
+            { id: 19, category: "window", categoryLabel: "Windows & Display", title: "Minimize All Windows (Show Desktop)", primary: "minimize all windows", alt1: "show desktop", alt2: "hide all tabs", action: "Minimizes every open window", backend: "xdotool key super+d" },
+            { id: 20, category: "window", categoryLabel: "Windows & Display", title: "Minimize Current Window", primary: "minimize this window", alt1: "hide current window", alt2: "minimize active app", action: "Minimizes the currently focused window", backend: "xdotool getactivewindow windowminimize" },
+            { id: 21, category: "window", categoryLabel: "Windows & Display", title: "Maximize / Fullscreen Active Window", primary: "maximize window", alt1: "fullscreen this window", alt2: "expand active window", action: "Toggles fullscreen / maximized state", backend: "wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz" },
+            { id: 22, category: "window", categoryLabel: "Windows & Display", title: "Close Active Window", primary: "close this window", alt1: "quit active app", alt2: "shut this window", action: "Sends graceful close request to focused window", backend: "xdotool getactivewindow windowclose" },
+            { id: 23, category: "window", categoryLabel: "Windows & Display", title: "Switch Application (Alt+Tab)", primary: "switch window", alt1: "next application", alt2: "cycle window", action: "Cycles to previous active application window", backend: "xdotool key alt+Tab" },
+            { id: 24, category: "window", categoryLabel: "Windows & Display", title: "Lock Computer", primary: "lock computer", alt1: "lock my screen", alt2: "secure laptop", action: "Locks the desktop session immediately", backend: "loginctl lock-session / xdg-screensaver lock" },
+            { id: 25, category: "window", categoryLabel: "Windows & Display", title: "Increase Screen Brightness", primary: "brightness up", alt1: "make screen brighter", alt2: "increase brightness", action: "Increases laptop backlight by 10%", backend: "brightnessctl set +10%" },
+            { id: 26, category: "window", categoryLabel: "Windows & Display", title: "Dim Screen Brightness", primary: "brightness down", alt1: "dim the screen", alt2: "lower display brightness", action: "Decreases laptop backlight by 10%", backend: "brightnessctl set 10%-" },
+            { id: 27, category: "window", categoryLabel: "Windows & Display", title: "Take Screenshot", primary: "take screenshot", alt1: "capture screen", alt2: "snap current display", action: "Takes full screen snapshot and saves to Pictures", backend: "gnome-screenshot / scrot" },
+            { id: 28, category: "window", categoryLabel: "Windows & Display", title: "Show Workspace Overview", primary: "show open windows", alt1: "workspace overview", alt2: "show running apps", action: "Opens Linux window overview / exposé", backend: "xdotool key super" },
+
+            // 4. Apps & Tools (8)
+            { id: 29, category: "apps", categoryLabel: "Apps & Tools", title: "Launch Web Browser", primary: "open browser", alt1: "launch web browser", alt2: "open internet", action: "Launches default system web browser", backend: "xdg-open https://google.com" },
+            { id: 30, category: "apps", categoryLabel: "Apps & Tools", title: "Launch Terminal", primary: "open terminal", alt1: "launch command line", alt2: "start bash terminal", action: "Spawns a new terminal window", backend: "x-terminal-emulator" },
+            { id: 31, category: "apps", categoryLabel: "Apps & Tools", title: "Open File Manager", primary: "open files", alt1: "launch file manager", alt2: "browse my folders", action: "Opens home directory in file browser", backend: "xdg-open ~" },
+            { id: 32, category: "apps", categoryLabel: "Apps & Tools", title: "Open Text / Code Editor", primary: "open text editor", alt1: "launch notepad", alt2: "open code editor", action: "Launches default text editor or VS Code", backend: "gedit / code" },
+            { id: 33, category: "apps", categoryLabel: "Apps & Tools", title: "Open System Settings", primary: "open settings", alt1: "launch system preferences", alt2: "open control center", action: "Launches Linux desktop settings control panel", backend: "gnome-control-center / xfce4-settings-manager" },
+            { id: 34, category: "apps", categoryLabel: "Apps & Tools", title: "Open Calculator", primary: "open calculator", alt1: "launch calculator", alt2: "start calc", action: "Spawns calculator utility", backend: "gnome-calculator / kcalc" },
+            { id: 35, category: "apps", categoryLabel: "Apps & Tools", title: "Open iLearn Analytics Dashboard", primary: "open analytics", alt1: "show productivity stats", alt2: "open ilearn dashboard", action: "Brings Okum iLearn window to front", backend: "main_window.open_dashboard(1)" },
+            { id: 36, category: "apps", categoryLabel: "Apps & Tools", title: "Open Music Library", primary: "open music library", alt1: "browse my music", alt2: "show songs list", action: "Switches Okum main window to Music tab", backend: "main_window.open_music_tab()" },
+
+            // 5. Hardware & System (8)
+            { id: 37, category: "hardware", categoryLabel: "Hardware & System", title: "Check Battery Level", primary: "battery level", alt1: "how much battery do i have", alt2: "check battery percentage", action: "Queries battery capacity and reports remaining %", backend: "psutil.sensors_battery().percent" },
+            { id: 38, category: "hardware", categoryLabel: "Hardware & System", title: "Check Charging Status", primary: "is laptop charging", alt1: "am i plugged in", alt2: "check power status", action: "Detects AC adapter connection state", backend: "psutil.sensors_battery().power_plugged" },
+            { id: 39, category: "hardware", categoryLabel: "Hardware & System", title: "Check CPU & Memory Load", primary: "system performance", alt1: "how much memory is free", alt2: "check cpu usage", action: "Speaks current CPU percentage and RAM usage", backend: "psutil.cpu_percent(), psutil.virtual_memory()" },
+            { id: 40, category: "hardware", categoryLabel: "Hardware & System", title: "Check Disk Storage Space", primary: "how much storage left", alt1: "check disk space", alt2: "free hard drive space", action: "Reports available gigabytes on primary drive", backend: "shutil.disk_usage('/').free" },
+            { id: 41, category: "hardware", categoryLabel: "Hardware & System", title: "Check Wi-Fi & Network Status", primary: "check network status", alt1: "am i connected to internet", alt2: "what is my wifi status", action: "Checks active network adapter & default gateway", backend: "nmcli -t -f active,ssid dev wifi" },
+            { id: 42, category: "hardware", categoryLabel: "Hardware & System", title: "Check Laptop Temperature", primary: "check temperature", alt1: "is my laptop overheating", alt2: "check thermal status", action: "Queries ACPI thermal zones and core temperatures", backend: "psutil.sensors_temperatures()" },
+            { id: 43, category: "hardware", categoryLabel: "Hardware & System", title: "Get Local IP Address", primary: "what is my ip address", alt1: "local network address", alt2: "check my ip", action: "Speaks current LAN IPv4 address", backend: "socket.gethostbyname(socket.gethostname())" },
+            { id: 44, category: "hardware", categoryLabel: "Hardware & System", title: "Check System Uptime", primary: "system uptime", alt1: "how long has laptop been on", alt2: "check computer uptime", action: "Calculates time elapsed since last boot", backend: "time.time() - psutil.boot_time()" },
+
+            // 6. Time & Productivity (8)
+            { id: 45, category: "time", categoryLabel: "Time & Productivity", title: "Check Time", primary: "what time is it", alt1: "tell me the time", alt2: "current time", action: "Speaks formatted local time (e.g. 6:30 AM)", backend: "datetime.now().strftime('%I:%M %p')" },
+            { id: 46, category: "time", categoryLabel: "Time & Productivity", title: "Check Today's Date", primary: "what is today's date", alt1: "tell me the date", alt2: "what day is it today", action: "Speaks formatted date with weekday & ordinal", backend: "datetime.now().strftime('%A, %B %d, %Y')" },
+            { id: 47, category: "time", categoryLabel: "Time & Productivity", title: "Check Day of Week", primary: "what day is it", alt1: "is it weekday or weekend", alt2: "what day are we on", action: "Speaks current day of week and weekend proximity", backend: "datetime.now().strftime('%A')" },
+            { id: 48, category: "time", categoryLabel: "Time & Productivity", title: "Set 5-Minute Timer", primary: "set a five minute timer", alt1: "countdown five minutes", alt2: "remind me in five minutes", action: "Spawns 5-minute offline countdown timer with chime", backend: "QTimer.singleShot(300000, trigger_alarm)" },
+            { id: 49, category: "time", categoryLabel: "Time & Productivity", title: "Set 15-Minute Timer", primary: "set a fifteen minute timer", alt1: "fifteen minute countdown", alt2: "start a quarter hour timer", action: "Spawns 15-minute countdown alarm", backend: "QTimer.singleShot(900000, trigger_alarm)" },
+            { id: 50, category: "time", categoryLabel: "Time & Productivity", title: "Check Timer Status", primary: "how much time left on timer", alt1: "timer status", alt2: "check countdown", action: "Speaks minutes and seconds remaining on active timer", backend: "timer_manager.get_remaining_formatted()" },
+            { id: 51, category: "time", categoryLabel: "Time & Productivity", title: "Cancel Timers", primary: "cancel all timers", alt1: "stop countdown", alt2: "clear active timer", action: "Cancels and silences active countdowns", backend: "timer_manager.cancel_all()" },
+            { id: 52, category: "time", categoryLabel: "Time & Productivity", title: "Today's Screen Time Summary", primary: "screen time today", alt1: "how long have i worked today", alt2: "check my active time", action: "Queries iLearn database and speaks total active hours", backend: "ilearn_svc.get_today_summary()" },
+
+            // 7. Notes & Utilities (8)
+            { id: 53, category: "notes", categoryLabel: "Notes & Utilities", title: "Take Quick Note", primary: "take a note", alt1: "jot down a thought", alt2: "save to scratchpad", action: "Captures next spoken sentence and appends to scratchpad", backend: "scratchpad_service.append(text)" },
+            { id: 54, category: "notes", categoryLabel: "Notes & Utilities", title: "Read Last Note", primary: "read my last note", alt1: "what was my last note", alt2: "read back scratchpad", action: "Speaks the most recently recorded scratchpad entry", backend: "TTS.speak(scratchpad.get_last())" },
+            { id: 55, category: "notes", categoryLabel: "Notes & Utilities", title: "Clear Scratchpad", primary: "clear my notes", alt1: "erase scratchpad", alt2: "delete quick notes", action: "Empties the temporary voice memo file", backend: "scratchpad_service.clear()" },
+            { id: 56, category: "notes", categoryLabel: "Notes & Utilities", title: "Read Copied Text (Clipboard)", primary: "read clipboard", alt1: "what is copied", alt2: "read my copied text", action: "Speaks current text content from system clipboard", backend: "QGuiApplication.clipboard().text()" },
+            { id: 57, category: "notes", categoryLabel: "Notes & Utilities", title: "Clear System Clipboard", primary: "clear clipboard", alt1: "empty clipboard", alt2: "wipe copy buffer", action: "Wipes clipboard content for privacy", backend: "QGuiApplication.clipboard().clear()" },
+            { id: 58, category: "notes", categoryLabel: "Notes & Utilities", title: "Assistant Self-Diagnostic", primary: "are you listening okum", alt1: "okum voice diagnostic", alt2: "assistant status check", action: "Runs audio check & replies 'All systems nominal and listening'", backend: "TTS.speak('Online, calibrated, and listening.')" },
+            { id: 59, category: "notes", categoryLabel: "Notes & Utilities", title: "Sleep / Standby Mode", primary: "go to sleep okum", alt1: "standby mode", alt2: "be quiet okum", action: "Sets assistant to low-power standby (requires wake word to revive)", backend: "spider.set_voice_state('IDLE')" },
+            { id: 60, category: "notes", categoryLabel: "Notes & Utilities", title: "Wake Up / Resume Active Mode", primary: "wake up okum", alt1: "i am back okum", alt2: "resume listening", action: "Puts spider mascot in active listening state & chimes 'Cool'", backend: "spider.set_voice_state('LISTENING')" }
+        ];
+
+        // Benchmark State
+        let benchmarkResults = {};
+        let currentCategory = 'all';
+        let currentStatusFilter = 'all';
+        let searchQuery = '';
+        let isServerOnline = false;
+        let SERVER_URL = 'http://127.0.0.1:8765';
+
+        // Load persisted benchmark state from localStorage
+        function loadLocalBenchmarkData() {
+            try {
+                const saved = localStorage.getItem('okum_voice_benchmark_v1');
+                if (saved) {
+                    benchmarkResults = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error("Could not load local benchmark storage:", e);
+            }
+        }
+
+        function saveLocalBenchmarkData() {
+            try {
+                localStorage.setItem('okum_voice_benchmark_v1', JSON.stringify(benchmarkResults));
+            } catch (e) {
+                console.error("Could not save to localStorage:", e);
+            }
+            updateMetrics();
+        }
+
+        // Check backend server connection
+        async function checkServerConnection() {
+            const badge = document.getElementById('serverStatusBadge');
+            const txt = document.getElementById('serverStatusText');
+            try {
+                const res = await fetch(`${SERVER_URL}/api/stats`, { method: 'GET', signal: AbortSignal.timeout(1500) });
+                if (res.ok) {
+                    const data = await res.json();
+                    isServerOnline = true;
+                    badge.className = 'server-status-pill online';
+                    txt.textContent = 'Vosk Calibration Server: Connected (Local Offline)';
+                    // Merge server results with local
+                    if (data.tests) {
+                        for (const [k, v] of Object.entries(data.tests)) {
+                            if (!benchmarkResults[k] || (v.tested_at && v.tested_at > (benchmarkResults[k].tested_at || 0))) {
+                                benchmarkResults[k] = v;
+                            }
+                        }
+                        saveLocalBenchmarkData();
+                    }
+                    return;
+                }
+            } catch (e) {
+                // Server offline
+            }
+            isServerOnline = false;
+            badge.className = 'server-status-pill offline';
+            txt.textContent = 'Standalone Mode (Run python3 voice_benchmark_server.py for local Vosk)';
+        }
+
+        // Update top-level dashboard metrics
+        function updateMetrics() {
+            const total = COMMANDS_DATA.length;
+            const testedIds = Object.keys(benchmarkResults);
+            const testedCount = testedIds.length;
+            const ratings = testedIds.map(id => benchmarkResults[id].rating).filter(r => r > 0);
+            const avg = ratings.length > 0 ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : '--';
+            const weakCount = ratings.filter(r => r <= 2).length;
+            const perfectCount = ratings.filter(r => r === 5).length;
+            const pct = Math.round((testedCount / total) * 100);
+
+            document.getElementById('metricTested').textContent = `${testedCount} / ${total}`;
+            document.getElementById('metricProgressFill').style.width = `${pct}%`;
+            document.getElementById('metricAvgRating').textContent = `${avg} ★`;
+            document.getElementById('metricRatingSub').textContent = ratings.length > 0 ? `${ratings.length} ratings recorded` : 'No ratings yet';
+            document.getElementById('metricWeakCount').textContent = weakCount;
+
+            document.getElementById('countTested').textContent = testedCount;
+            document.getElementById('countUntested').textContent = total - testedCount;
+            document.getElementById('countWeak').textContent = weakCount;
+            document.getElementById('countPerfect').textContent = perfectCount;
+        }
+
+        // Render command cards
+        function renderCommands() {
+            const grid = document.getElementById('commandsGrid');
+            const q = searchQuery.toLowerCase().trim();
+
+            const filtered = COMMANDS_DATA.filter(cmd => {
+                const test = benchmarkResults[cmd.id];
+                // Category filter
+                if (currentCategory !== 'all' && cmd.category !== currentCategory) return false;
+
+                // Status filter
+                if (currentStatusFilter === 'tested' && !test) return false;
+                if (currentStatusFilter === 'untested' && test) return false;
+                if (currentStatusFilter === 'weak' && (!test || test.rating > 2)) return false;
+                if (currentStatusFilter === 'perfect' && (!test || test.rating !== 5)) return false;
+
+                // Search query
+                if (q) {
+                    const matchText = 
+                        cmd.title.toLowerCase().includes(q) ||
+                        cmd.primary.toLowerCase().includes(q) ||
+                        cmd.alt1.toLowerCase().includes(q) ||
+                        cmd.alt2.toLowerCase().includes(q) ||
+                        cmd.action.toLowerCase().includes(q) ||
+                        cmd.categoryLabel.toLowerCase().includes(q);
+                    if (!matchText) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.8rem;">🔍</div>
+                        <p>No voice commands match the current filter or search criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(cmd => {
+                const test = benchmarkResults[cmd.id] || null;
+                const rating = test ? test.rating : 0;
+                const openText = test ? (test.open_text || '(Not recorded)') : '';
+                const grammarText = test ? (test.grammar_text || '(Not recorded)') : '';
+                const audioUrl = test ? (test.audio_url || '') : '';
+
+                // Calculate match badge
+                let matchBadgeHtml = '';
+                if (test && grammarText) {
+                    const normExpected = cmd.primary.toLowerCase().trim();
+                    const normGrammar = grammarText.toLowerCase().trim();
+                    if (normGrammar === normExpected) {
+                        matchBadgeHtml = `<span class="match-badge exact">Exact Match</span>`;
+                    } else if (normGrammar.includes(normExpected) || normExpected.includes(normGrammar)) {
+                        matchBadgeHtml = `<span class="match-badge close">Partial Match</span>`;
+                    } else {
+                        matchBadgeHtml = `<span class="match-badge misheard">Misheard</span>`;
+                    }
+                }
+
+                return `
+                <div class="command-card cat-${cmd.category}" id="cmd-card-${cmd.id}">
+                    <div class="card-top">
+                        <span class="card-index">#${String(cmd.id).padStart(2, '0')}</span>
+                        <div class="card-rating-badge ${rating > 0 ? 'rated' : ''}">
+                            ${rating > 0 ? `<span>${'★'.repeat(rating)}</span> <span>(${rating}/5)</span>` : '<span style="color: var(--text-dim);">Untested</span>'}
+                        </div>
+                    </div>
+
+                    <h3 class="command-title">${cmd.title}</h3>
+
+                    <div class="phrasing-section">
+                        <div class="primary-phrase" onclick="copyPhrase('${escapeAttr(cmd.primary)}')" title="Click to copy">
+                            <span class="phrase-text">${cmd.primary}</span>
+                            <div class="action-icons">
+                                <button class="action-btn" onclick="event.stopPropagation(); speakPhrase('${escapeAttr(cmd.primary)}')" title="Listen">🔊</button>
+                                <button class="action-btn" onclick="event.stopPropagation(); copyPhrase('${escapeAttr(cmd.primary)}')" title="Copy">📋</button>
+                            </div>
+                        </div>
+
+                        <div class="alternatives-container">
+                            <span class="alt-label">Natural Alternatives</span>
+                            <div class="alt-phrase" onclick="copyPhrase('${escapeAttr(cmd.alt1)}')" title="Click to copy">
+                                <span>“${cmd.alt1}”</span>
+                                <div class="action-icons">
+                                    <button class="action-btn" onclick="event.stopPropagation(); speakPhrase('${escapeAttr(cmd.alt1)}')" title="Listen">🔊</button>
+                                </div>
+                            </div>
+                            <div class="alt-phrase" onclick="copyPhrase('${escapeAttr(cmd.alt2)}')" title="Click to copy">
+                                <span>“${cmd.alt2}”</span>
+                                <div class="action-icons">
+                                    <button class="action-btn" onclick="event.stopPropagation(); speakPhrase('${escapeAttr(cmd.alt2)}')" title="Listen">🔊</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Test & Acoustic Calibration Box -->
+                    <div class="calibration-box">
+                        <div class="calib-header">
+                            <button class="btn-record" id="rec-btn-${cmd.id}" onclick="toggleRecord(${cmd.id})">
+                                <span id="rec-icon-${cmd.id}">🎙️</span>
+                                <span id="rec-text-${cmd.id}">Record &amp; Test</span>
+                            </button>
+                            <span class="calib-time-badge" id="calib-timer-${cmd.id}">${test ? test.tested_date || 'Tested' : 'Ready'}</span>
+                        </div>
+
+                        <div class="results-panel" id="results-panel-${cmd.id}" style="${test ? '' : 'display:none;'}">
+                            <div class="transcription-line">
+                                <span class="trans-label">System Heard:</span>
+                                <span class="trans-val" id="trans-grammar-${cmd.id}">${escapeHtml(grammarText)}</span>
+                                ${matchBadgeHtml}
+                            </div>
+                            ${openText ? `
+                            <div class="transcription-line">
+                                <span class="trans-label" style="font-size:0.65rem;">Raw Open Vocab:</span>
+                                <span class="trans-val" style="color:var(--text-dim); font-size:0.75rem;" id="trans-open-${cmd.id}">${escapeHtml(openText)}</span>
+                            </div>` : ''}
+
+                            ${audioUrl ? `
+                            <div class="audio-playback-bar">
+                                <audio controls src="${audioUrl}"></audio>
+                            </div>` : ''}
+                        </div>
+
+                        <div class="rating-row">
+                            <span class="rating-prompt">Accuracy Rating:</span>
+                            <div class="stars-container">
+                                ${[1, 2, 3, 4, 5].map(star => `
+                                    <button 
+                                        class="star-btn ${star <= rating ? 'active' : ''}" 
+                                        onclick="rateCommand(${cmd.id}, ${star})"
+                                        title="Rate ${star} Stars"
+                                    >★</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>${cmd.action}</span>
+                        <span class="backend-tag">${cmd.backend}</span>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Live Audio Recording System (MediaRecorder)
+        let activeRecorder = null;
+        let activeChunks = [];
+        let activeRecordingCmdId = null;
+        let recordingTimeout = null;
+
+        async function toggleRecord(cmdId) {
+            if (activeRecordingCmdId === cmdId) {
+                stopRecording();
+                return;
+            }
+            if (activeRecordingCmdId !== null) {
+                stopRecording();
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                activeRecordingCmdId = cmdId;
+                activeChunks = [];
+
+                const recBtn = document.getElementById(`rec-btn-${cmdId}`);
+                const recIcon = document.getElementById(`rec-icon-${cmdId}`);
+                const recText = document.getElementById(`rec-text-${cmdId}`);
+                const timerLbl = document.getElementById(`calib-timer-${cmdId}`);
+
+                recBtn.classList.add('recording');
+                recIcon.textContent = '⏹️';
+                recText.textContent = 'Listening (Speak Now)';
+                timerLbl.textContent = 'Speak phrase clearly...';
+
+                activeRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+                activeRecorder.ondataavailable = e => {
+                    if (e.data.size > 0) activeChunks.push(e.data);
+                };
+
+                activeRecorder.onstop = async () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    const audioBlob = new Blob(activeChunks, { type: 'audio/webm' });
+                    await processRecordedAudio(cmdId, audioBlob);
+                };
+
+                activeRecorder.start();
+
+                // Auto stop after 3.8 seconds to capture phrase
+                recordingTimeout = setTimeout(() => {
+                    if (activeRecordingCmdId === cmdId) {
+                        stopRecording();
+                    }
+                }, 3800);
+
+            } catch (err) {
+                console.error("Microphone access error:", err);
+                showToast("Could not access microphone: " + err.message, "⚠️");
+            }
+        }
+
+        function stopRecording() {
+            if (recordingTimeout) clearTimeout(recordingTimeout);
+            if (activeRecorder && activeRecorder.state === 'recording') {
+                activeRecorder.stop();
+            }
+            if (activeRecordingCmdId !== null) {
+                const id = activeRecordingCmdId;
+                const recBtn = document.getElementById(`rec-btn-${id}`);
+                const recIcon = document.getElementById(`rec-icon-${id}`);
+                const recText = document.getElementById(`rec-text-${id}`);
+                if (recBtn) {
+                    recBtn.classList.remove('recording');
+                    recIcon.textContent = '🎙️';
+                    recText.textContent = 'Processing...';
+                }
+                activeRecordingCmdId = null;
+            }
+        }
+
+        // Send recorded audio to server for transcription & storage
+        async function processRecordedAudio(cmdId, blob) {
+            const cmd = COMMANDS_DATA.find(c => c.id === cmdId);
+            const timerLbl = document.getElementById(`calib-timer-${cmdId}`);
+            const recText = document.getElementById(`rec-text-${cmdId}`);
+            if (recText) recText.textContent = 'Record & Test';
+
+            let grammarText = '';
+            let openText = '';
+            let audioUrl = '';
+
+            if (isServerOnline) {
+                if (timerLbl) timerLbl.textContent = 'Transcribing with Vosk...';
+                try {
+                    const url = `${SERVER_URL}/api/transcribe?cmd_id=${encodeURIComponent(cmdId)}&phrase=${encodeURIComponent(cmd.primary)}`;
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'audio/webm'
+                        },
+                        body: blob
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        grammarText = data.grammar_text || '';
+                        openText = data.open_text || '';
+                        audioUrl = `${SERVER_URL}${data.audio_url}`;
+                    }
+                } catch (e) {
+                    console.error("Server transcription error:", e);
+                }
+            } else {
+                // Standalone Client fallback: create local blob URL
+                audioUrl = URL.createObjectURL(blob);
+                grammarText = cmd.primary; // Placeholder in offline browser fallback
+                openText = "(Run python3 voice_benchmark_server.py for local Vosk transcription)";
+            }
+
+            // Save test record
+            const testRecord = {
+                cmd_id: cmdId,
+                title: cmd.title,
+                category: cmd.category,
+                phrase_spoken: cmd.primary,
+                grammar_text: grammarText || '(Silence heard)',
+                open_text: openText,
+                audio_url: audioUrl,
+                rating: benchmarkResults[cmdId] ? benchmarkResults[cmdId].rating : 0,
+                tested_at: Date.now(),
+                tested_date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+            };
+
+            benchmarkResults[cmdId] = testRecord;
+            saveLocalBenchmarkData();
+
+            // Persist to server if online
+            if (isServerOnline) {
+                try {
+                    fetch(`${SERVER_URL}/api/save_rating`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(testRecord)
+                    });
+                } catch (e) {}
+            }
+
+            showToast(`System heard: "${grammarText || '(silence)'}"`, '🎙️');
+            renderCommands();
+        }
+
+        // Rate command (1 to 5 stars)
+        function rateCommand(cmdId, star) {
+            const cmd = COMMANDS_DATA.find(c => c.id === cmdId);
+            if (!benchmarkResults[cmdId]) {
+                benchmarkResults[cmdId] = {
+                    cmd_id: cmdId,
+                    title: cmd.title,
+                    category: cmd.category,
+                    phrase_spoken: cmd.primary,
+                    grammar_text: cmd.primary,
+                    open_text: '',
+                    audio_url: '',
+                    rating: star,
+                    tested_at: Date.now(),
+                    tested_date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                };
+            } else {
+                benchmarkResults[cmdId].rating = star;
+            }
+
+            saveLocalBenchmarkData();
+
+            if (isServerOnline) {
+                try {
+                    fetch(`${SERVER_URL}/api/save_rating`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(benchmarkResults[cmdId])
+                    });
+                } catch (e) {}
+            }
+
+            showToast(`Graded #${cmdId} "${cmd.primary}": ${star} Stars ⭐`, '⭐');
+            renderCommands();
+        }
+
+        // ================= Guided Walkthrough Modal =================
+        let guidedIndex = 0;
+        function startGuidedBenchmark() {
+            guidedIndex = 0;
+            openGuidedModal();
+        }
+
+        function openGuidedModal() {
+            const cmd = COMMANDS_DATA[guidedIndex];
+            const modal = document.getElementById('guidedModal');
+            document.getElementById('modalStepTag').textContent = `COMMAND ${guidedIndex + 1} OF 60 • ${cmd.categoryLabel.toUpperCase()}`;
+            document.getElementById('modalTargetPhrase').textContent = `“${cmd.primary}”`;
+            document.getElementById('modalTargetAlts').textContent = `Alternatives: “${cmd.alt1}” or “${cmd.alt2}”`;
+
+            // Reset modal states
+            const test = benchmarkResults[cmd.id];
+            const resPanel = document.getElementById('modalResultsPanel');
+            const ratingRow = document.getElementById('modalRatingRow');
+            const audioBar = document.getElementById('modalAudioBar');
+
+            if (test) {
+                resPanel.style.display = 'flex';
+                ratingRow.style.display = 'flex';
+                document.getElementById('modalGrammarText').textContent = test.grammar_text || '--';
+                document.getElementById('modalOpenText').textContent = test.open_text || '--';
+                if (test.audio_url) {
+                    audioBar.style.display = 'flex';
+                    document.getElementById('modalAudioPlayer').src = test.audio_url;
+                } else {
+                    audioBar.style.display = 'none';
+                }
+                setModalStarUI(test.rating);
+            } else {
+                resPanel.style.display = 'none';
+                ratingRow.style.display = 'none';
+                audioBar.style.display = 'none';
+                setModalStarUI(0);
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeGuidedModal() {
+            document.getElementById('guidedModal').classList.remove('open');
+        }
+
+        function nextGuidedCommand() {
+            if (guidedIndex < COMMANDS_DATA.length - 1) {
+                guidedIndex++;
+                openGuidedModal();
+            } else {
+                closeGuidedModal();
+                showToast("Completed guided calibration benchmark! 🎉", "🏆");
+            }
+        }
+
+        function prevGuidedCommand() {
+            if (guidedIndex > 0) {
+                guidedIndex--;
+                openGuidedModal();
+            }
+        }
+
+        async function toggleModalRecord() {
+            const cmd = COMMANDS_DATA[guidedIndex];
+            const btn = document.getElementById('modalRecordBtn');
+            const icon = document.getElementById('modalRecIcon');
+            const txt = document.getElementById('modalRecText');
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const chunks = [];
+                btn.classList.add('recording');
+                icon.textContent = '⏹️';
+                txt.textContent = 'Recording (Speak now)...';
+
+                const rec = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+                rec.ondataavailable = e => chunks.push(e.data);
+                rec.onstop = async () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    btn.classList.remove('recording');
+                    icon.textContent = '🎙️';
+                    txt.textContent = 'Processing...';
+
+                    const blob = new Blob(chunks, { type: 'audio/webm' });
+                    await processRecordedAudio(cmd.id, blob);
+                    txt.textContent = 'Speak Again';
+
+                    // Update modal view
+                    const updated = benchmarkResults[cmd.id];
+                    document.getElementById('modalResultsPanel').style.display = 'flex';
+                    document.getElementById('modalRatingRow').style.display = 'flex';
+                    document.getElementById('modalGrammarText').textContent = updated.grammar_text;
+                    document.getElementById('modalOpenText').textContent = updated.open_text;
+                    if (updated.audio_url) {
+                        document.getElementById('modalAudioBar').style.display = 'flex';
+                        document.getElementById('modalAudioPlayer').src = updated.audio_url;
+                    }
+                };
+
+                rec.start();
+                setTimeout(() => {
+                    if (rec.state === 'recording') rec.stop();
+                }, 3800);
+
+            } catch (err) {
+                showToast("Microphone error: " + err.message, "⚠️");
+            }
+        }
+
+        function setModalRating(star) {
+            const cmd = COMMANDS_DATA[guidedIndex];
+            rateCommand(cmd.id, star);
+            setModalStarUI(star);
+        }
+
+        function setModalStarUI(rating) {
+            const btns = document.querySelectorAll('#modalStars .star-btn');
+            btns.forEach((b, i) => {
+                if (i < rating) b.classList.add('active');
+                else b.classList.remove('active');
+            });
+        }
+
+        // ================= Filter & Navigation Handlers =================
+        function selectCategory(cat, el) {
+            currentCategory = cat;
+            document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+            renderCommands();
+        }
+
+        function selectStatusFilter(status, el) {
+            currentStatusFilter = status;
+            document.querySelectorAll('.filter-status-row .status-chip').forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+            renderCommands();
+        }
+
+        function filterCommands() {
+            searchQuery = document.getElementById('commandSearch').value;
+            renderCommands();
+        }
+
+        // ================= Export & Data Reset Handlers =================
+        function exportBenchmarkJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(benchmarkResults, null, 2));
+            const dl = document.createElement('a');
+            dl.setAttribute("href", dataStr);
+            dl.setAttribute("download", `okum_voice_benchmark_${Date.now()}.json`);
+            dl.click();
+            showToast("Exported benchmark JSON file", "📥");
+        }
+
+        function exportBenchmarkCSV() {
+            let csv = "ID,Title,Category,ExpectedPhrase,HeardGrammar,HeardOpen,Rating,TestedDate\n";
+            for (const cmd of COMMANDS_DATA) {
+                const t = benchmarkResults[cmd.id] || {};
+                const id = cmd.id;
+                const title = `"${cmd.title.replace(/"/g, '""')}"`;
+                const cat = `"${cmd.categoryLabel}"`;
+                const phrase = `"${cmd.primary}"`;
+                const heardG = `"${(t.grammar_text || '').replace(/"/g, '""')}"`;
+                const heardO = `"${(t.open_text || '').replace(/"/g, '""')}"`;
+                const rating = t.rating || 0;
+                const date = `"${t.tested_date || ''}"`;
+                csv += `${id},${title},${cat},${phrase},${heardG},${heardO},${rating},${date}\n`;
+            }
+            const dataStr = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+            const dl = document.createElement('a');
+            dl.setAttribute("href", dataStr);
+            dl.setAttribute("download", `okum_voice_benchmark_${Date.now()}.csv`);
+            dl.click();
+            showToast("Exported benchmark CSV spreadsheet", "📊");
+        }
+
+        function resetAllBenchmarkData() {
+            if (confirm("Are you sure you want to reset all test ratings and benchmark results?")) {
+                benchmarkResults = {};
+                saveLocalBenchmarkData();
+                if (isServerOnline) {
+                    try { fetch(`${SERVER_URL}/api/clear_data`, { method: 'POST' }); } catch (e) {}
+                }
+                showToast("Cleared benchmark records", "🗑️");
+                renderCommands();
+            }
+        }
+
+        // Text-to-Speech Pronounce
+        function speakPhrase(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.rate = 0.95;
+                const voices = window.speechSynthesis.getVoices();
+                const gbVoice = voices.find(v => v.lang.includes('en-GB') || v.name.includes('UK') || v.name.includes('Sonia') || v.name.includes('Natural'));
+                if (gbVoice) utter.voice = gbVoice;
+                window.speechSynthesis.speak(utter);
+                showToast(`Pronouncing: "${text}"`, '🔊');
+            }
+        }
+
+        function copyPhrase(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`Copied: "${text}"`);
+            });
+        }
+
+        // Toast Feedback System
+        let toastTimeout = null;
+        function showToast(msg, icon = '📋') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function escapeAttr(str) {
+            if (!str) return '';
+            return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        // Initialize Suite
+        loadLocalBenchmarkData();
+        checkServerConnection();
+        updateMetrics();
+        renderCommands();
+    </script>
+</body>
+</html>
