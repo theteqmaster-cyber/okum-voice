@@ -1,0 +1,58 @@
+{
+  "tests": {
+    "1": {
+      "cmd_id": "1",
+      "title": "Play / Resume Music",
+      "category": "media",
+      "phrase_spoken": "play music",
+      "open_text": "",
+      "grammar_text": "(Silence heard)",
+      "rating": 0,
+      "notes": "",
+      "audio_url": "",
+      "tested_at": 1793251062.6058056,
+      "tested_date": "2026-10-29 07:17:42"
+    },
+    "2": {
+      "cmd_id": "2",
+      "title": "Pause / Stop Music",
+      "category": "media",
+      "phrase_spoken": "pause music",
+      "open_text": "",
+      "grammar_text": "(Silence heard)",
+      "rating": 0,
+      "notes": "",
+      "audio_url": "",
+      "tested_at": 1793251019.9925272,
+      "tested_date": "2026-10-29 07:16:59"
+    },
+    "3": {
+      "cmd_id": "3",
+      "title": "Next Track / Skip",
+      "category": "media",
+      "phrase_spoken": "next track",
+      "open_text": "",
+      "grammar_text": "(Silence heard)",
+      "rating": 0,
+      "notes": "",
+      "audio_url": "",
+      "tested_at": 1793251031.6863518,
+      "tested_date": "2026-10-29 07:17:11"
+    },
+    "4": {
+      "cmd_id": "4",
+      "title": "Previous Track",
+      "category": "media",
+      "phrase_spoken": "previous track",
+      "open_text": "",
+      "grammar_text": "(Silence heard)",
+      "rating": 0,
+      "notes": "",
+      "audio_url": "",
+      "tested_at": 1793251072.6731217,
+      "tested_date": "2026-10-29 07:17:52"
+    }
+  },
+  "created_at": 1793249948.5679605,
+  "updated_at": 1793251072.6731386
+}
